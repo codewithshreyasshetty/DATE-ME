@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a very important question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3EEFA;
+    --bg-deep: #EAE1F7;
+    --card: #FFFFFF;
+    --cream: #FFF8F0;
+    --ink: #4A3A5C;
+    --ink-soft: #8577A0;
+    --blush: #FFB4C6;
+    --blush-deep: #FF8FAB;
+    --hot-pink: #E85D8A;
+    --hot-pink-deep: #D6427A;
+    --lav-gray: #D9D0E8;
+    --lav-gray-deep: #C3B8DA;
+    --gold: #F4C86B;
+    --shadow: 0 20px 50px -12px rgba(74, 58, 92, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: radial-gradient(circle at 20% 20%, var(--bg-deep), var(--bg) 60%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 24px;
+    position: relative;
+  }
+
+  /* ambient floating paw prints */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .ambient span {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.18;
+    animation: drift 14s linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(40deg); }
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .screen {
+    display: none;
+    background: var(--card);
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    padding: 40px 32px 32px;
+    text-align: center;
+    animation: rise 0.5s cubic-bezier(.2,.8,.3,1);
+  }
+  .screen.active { display: block; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--blush), var(--blush-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 8px 20px -6px rgba(232, 93, 138, 0.5);
+  }
+
+  h1.question {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 30px;
+  }
+
+  /* Screen 1 buttons */
+  .btn-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 60px;
+  }
+
+  .btn {
+    font-family: 'Baloo 2', sans-serif;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+  .btn:active { transform: scale(0.95); }
+
+  .btn-yes {
+    background: linear-gradient(145deg, var(--blush-deep), var(--hot-pink));
+    color: #fff;
+    padding: 16px 34px;
+    font-size: 18px;
+    box-shadow: 0 10px 24px -8px rgba(232, 93, 138, 0.6);
+  }
+
+  .btn-no {
+    background: var(--lav-gray);
+    color: var(--ink-soft);
+    padding: 12px 22px;
+    font-size: 15px;
+    transition: transform 0.12s ease, left 0.18s ease, top 0.18s ease;
+  }
+  .btn-no.dodging {
+    position: fixed;
+    z-index: 50;
+  }
+
+  .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* Screen 2 */
+  .icon-big { font-size: 46px; margin-bottom: 14px; }
+  h2.gotcha {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  p.subtext {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 26px;
+  }
+  .btn-wide {
+    width: 100%;
+    background: linear-gradient(145deg, var(--blush-deep), var(--hot-pink));
+    color: #fff;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 18px;
+  }
+
+  /* Screen 3 planner */
+  .planner-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .field-label {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .field-block { margin-bottom: 22px; position: relative; }
+
+  .fake-input {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .fake-input:hover, .fake-input.open { border-color: var(--blush-deep); }
+  .fake-input .placeholder { color: var(--ink-soft); font-weight: 500; }
+
+  .dropdown-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    z-index: 10;
+    display: none;
+  }
+  .dropdown-panel.open { display: block; }
+
+  /* calendar */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+  .cal-nav {
+    background: var(--bg);
+    border: none;
+    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-dow {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-align: center;
+    padding-bottom: 4px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .cal-day:hover:not(:disabled) { background: var(--lav-gray); }
+  .cal-day.weekend { color: var(--hot-pink-deep); }
+  .cal-day.selected { background: var(--hot-pink); color: #fff; }
+  .cal-day:disabled { color: #ddd6ea; cursor: default; }
+
+  /* time list */
+  .time-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .time-opt {
+    text-align: left;
+    background: var(--bg);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .time-opt:hover { background: var(--lav-gray); }
+  .time-opt.selected { background: var(--hot-pink); color: #fff; }
+
+  /* food grid */
+  .food-prompt {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .food-sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .food-card {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 14px 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .food-card:hover { transform: translateY(-4px); }
+  .food-card.selected {
+    border-color: var(--hot-pink);
+    background: #FFF0F5;
+    transform: scale(0.97);
+  }
+  .food-emoji { font-size: 26px; display: block; margin-bottom: 6px; }
+  .food-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(145deg, var(--hot-pink), var(--hot-pink-deep));
+    color: #fff;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px -8px rgba(214, 66, 122, 0.55);
+  }
+  .btn-submit:disabled {
+    background: var(--lav-gray);
+    box-shadow: none;
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+
+  /* Screen 5 farewell */
+  .screen.farewell { background: var(--cream); position: relative; overflow: hidden; }
+  .farewell-msg {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.5;
+    margin: 10px 0 22px;
+  }
+  .farewell-ps {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--lav-gray);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .hearts-row {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hearts-row span {
+    position: absolute;
+    bottom: -10px;
+    font-size: 14px;
+    color: var(--hot-pink);
+    animation: pulse-up 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-up {
+    0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.5; }
+    50% { transform: translateY(-14px) scale(1.15); opacity: 1; }
+  }
+
+  /* confetti */
+  .confetti-piece {
+    position: fixed;
+    top: -20px;
+    width: 8px;
+    height: 14px;
+    z-index: 100;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(540deg); opacity: 0.9; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen { animation: none; }
+    .ambient span { animation: none; display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<div class="stage">
+
+  <!-- Screen 1 -->
+  <div class="screen active" id="screen1">
+    <div class="avatar">🐶</div>
+    <h1 class="question">🌸 Will you go on a date with me? 🌸</h1>
+    <div class="btn-row" id="btnRow">
+      <button class="btn btn-no" id="noBtn">no</button>
+      <button class="btn btn-yes" id="yesBtn">yes! <span>❤️</span></button>
+    </div>
+    <p class="hint">(the no button is a little shy)</p>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen" id="screen2">
+    <div class="icon-big">🧽</div>
+    <h2 class="gotcha">WAIT, YOU ACTUALLY SAID YES?! 😂</h2>
+    <p class="subtext">I was so ready for you to say no...</p>
+    <button class="btn btn-wide" id="toPlannerBtn">okay yay! 🐾 →</button>
+  </div>
+
+  <!-- Screen 3: planner -->
+  <div class="screen" id="screen3">
+    <div class="planner-header">📅🐾 So... when are you free?</div>
+
+    <div class="field-block">
+      <div class="field-label">PICK A DAY 📆</div>
+      <button class="fake-input" id="dateInput"><span class="placeholder" id="dateInputText">tap to choose a date</span></button>
+      <div class="dropdown-panel" id="calPanel">
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev">‹</button>
+          <span id="calMonthLabel">Month</span>
+          <button class="cal-nav" id="calNext">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">WHAT TIME? ⏰</div>
+      <button class="fake-input" id="timeInput"><span class="placeholder" id="timeInputText">tap to pick a time</span></button>
+      <div class="dropdown-panel" id="timePanel">
+        <div class="time-list" id="timeList"></div>
+      </div>
+    </div>
+
+    <div class="food-prompt">✨ What are we feeling? ✨</div>
+    <div class="food-sub">pick your vibe</div>
+    <div class="food-grid" id="foodGrid">
+      <div class="food-card" data-food="Pizza 🍕"><span class="food-emoji">🍕</span><span class="food-name">Pizza</span></div>
+      <div class="food-card" data-food="Sushi 🍣"><span class="food-emoji">🍣</span><span class="food-name">Sushi</span></div>
+      <div class="food-card" data-food="Burgers 🍔"><span class="food-emoji">🍔</span><span class="food-name">Burgers</span></div>
+      <div class="food-card" data-food="Pasta 🍝"><span class="food-emoji">🍝</span><span class="food-name">Pasta</span></div>
+      <div class="food-card" data-food="Tacos 🌮"><span class="food-emoji">🌮</span><span class="food-name">Tacos</span></div>
+      <div class="food-card" data-food="Ramen 🍜"><span class="food-emoji">🍜</span><span class="food-name">Ramen</span></div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" disabled>set the date! ♥</button>
+  </div>
+
+  <!-- Screen 4: farewell -->
+  <div class="screen farewell" id="screen4">
+    <div class="icon-big">🚗💨</div>
+    <div class="farewell-msg" id="farewellMsg">glad you didn't say no.<br>be ready by 6, I'm coming to get you 🚗</div>
+    <a href="#" id="sendEmailBtn" class="btn btn-wide" style="display:inline-block; text-decoration:none; margin-bottom:18px;">let him know 💌</a>
+    <div class="farewell-ps">P.S. normal people text. I made a whole website for you instead. no big deal.</div>
+    <span class="badge">made with ❤️ just for you</span>
+    <div class="hearts-row" id="heartsRow"></div>
+  </div>
+
+</div>
+
+<script>
+  // ambient paw prints
+  const ambient = document.getElementById('ambient');
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('span');
+    s.textContent = '🐾';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (10 + Math.random() * 10) + 's';
+    s.style.animationDelay = (Math.random() * 10) + 's';
+    ambient.appendChild(s);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ---- Screen 1: dodging No button ----
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+
+  function dodge() {
+    const margin = 60;
+    const w = window.innerWidth - margin * 2;
+    const h = window.innerHeight - margin * 2;
+    const x = margin + Math.random() * w - noBtn.offsetWidth / 2;
+    const y = margin + Math.random() * h - noBtn.offsetHeight / 2;
+    noBtn.classList.add('dodging');
+    noBtn.style.left = Math.max(10, x) + 'px';
+    noBtn.style.top = Math.max(10, y) + 'px';
+  }
+
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, { passive: false });
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+
+  function burstConfetti() {
+    const colors = ['#FF8FAB', '#F4C86B', '#D9D0E8', '#E85D8A', '#B8A9DB'];
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }
+  }
+
+  yesBtn.addEventListener('click', () => {
+    burstConfetti();
+    setTimeout(() => showScreen('screen2'), 300);
+  });
+
+  document.getElementById('toPlannerBtn').addEventListener('click', () => {
+    showScreen('screen3');
+    buildCalendar();
+    buildTimeList();
+  });
+
+  // ---- Screen 3: calendar ----
+  const dateInput = document.getElementById('dateInput');
+  const calPanel = document.getElementById('calPanel');
+  const calGrid = document.getElementById('calGrid');
+  const calMonthLabel = document.getElementById('calMonthLabel');
+  const dateInputText = document.getElementById('dateInputText');
+
+  let viewDate = new Date();
+  viewDate.setDate(1);
+  let selectedDate = null;
+
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dowNames = ['S','M','T','W','T','F','S'];
+
+  function buildCalendar() {
+    calGrid.innerHTML = '';
+    calMonthLabel.textContent = monthNames[viewDate.getMonth()] + ' ' + viewDate.getFullYear();
+    dowNames.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+    const firstDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
+    const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    for (let i = 0; i < firstDay; i++) {
+      calGrid.appendChild(document.createElement('div'));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const btn = document.createElement('button');
+      btn.className = 'cal-day';
+      btn.textContent = d;
+      const thisDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), d);
+      const dow = thisDate.getDay();
+      if (dow === 0 || dow === 6) btn.classList.add('weekend');
+      if (thisDate < today) btn.disabled = true;
+      if (selectedDate && thisDate.toDateString() === selectedDate.toDateString()) btn.classList.add('selected');
+      btn.addEventListener('click', () => {
+        selectedDate = thisDate;
+        buildCalendar();
+        dateInputText.textContent = thisDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        dateInputText.classList.remove('placeholder');
+        calPanel.classList.remove('open');
+        dateInput.classList.remove('open');
+        checkReady();
+      });
+      calGrid.appendChild(btn);
+    }
+  }
+
+  document.getElementById('calPrev').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    buildCalendar();
+  });
+  document.getElementById('calNext').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    buildCalendar();
+  });
+
+  dateInput.addEventListener('click', () => {
+    calPanel.classList.toggle('open');
+    dateInput.classList.toggle('open');
+    document.getElementById('timePanel').classList.remove('open');
+  });
+
+  // ---- Screen 3: time list ----
+  const timeInput = document.getElementById('timeInput');
+  const timePanel = document.getElementById('timePanel');
+  const timeList = document.getElementById('timeList');
+  const timeInputText = document.getElementById('timeInputText');
+  const times = ['12:00 PM', '1:30 PM', '3:00 PM', '4:30 PM', '6:00 PM', '6:30 PM', '7:30 PM', '8:00 PM'];
+  let selectedTime = null;
+
+  function buildTimeList() {
+    timeList.innerHTML = '';
+    times.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'time-opt';
+      btn.textContent = t;
+      if (t === selectedTime) btn.classList.add('selected');
+      btn.addEventListener('click', () => {
+        selectedTime = t;
+        buildTimeList();
+        timeInputText.textContent = t;
+        timeInputText.classList.remove('placeholder');
+        timePanel.classList.remove('open');
+        checkReady();
+      });
+      timeList.appendChild(btn);
+    });
+  }
+
+  timeInput.addEventListener('click', () => {
+    timePanel.classList.toggle('open');
+    calPanel.classList.remove('open');
+    dateInput.classList.remove('open');
+  });
+
+  // ---- Screen 3: food grid ----
+  let selectedFood = null;
+  document.querySelectorAll('.food-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedFood = card.dataset.food;
+      checkReady();
+    });
+  });
+
+  function checkReady() {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = !(selectedDate && selectedTime && selectedFood);
+  }
+
+  const YOUR_EMAIL = 'shreyas.20211com0047@gmail.com';
+
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('farewellMsg').innerHTML =
+      `glad you didn't say no.<br>${dateStr} it is — ${selectedTime}, ${selectedFood}.<br>I'll pick you up. be ready 🚗`;
+    showScreen('screen4');
+    buildHearts();
+
+    // Save the final answer to the backend
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        answer: 'yes',
+        date: dateStr,
+        time: selectedTime,
+        food: selectedFood
+      })
+    })
+      .then(r => r.json())
+      .then(data => console.log('Saved:', data))
+      .catch(err => console.error('Failed to save response:', err));
+
+    const subject = encodeURIComponent("She said yes! Here's the plan");
+    const body = encodeURIComponent(
+      `She picked:\n\nDate: ${dateStr}\nTime: ${selectedTime}\nFood: ${selectedFood}\n\n(sent from the date invite website)`
+    );
+    const mailLink = document.getElementById('sendEmailBtn');
+    mailLink.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+  });
+
+  function buildHearts() {
+    const row = document.getElementById('heartsRow');
+    row.innerHTML = '';
+    for (let i = 0; i < 14; i++) {
+      const h = document.createElement('span');
+      h.textContent = '♥';
+      h.style.left = (i * 7 + Math.random() * 4) + '%';
+      h.style.animationDelay = (Math.random() * 2) + 's';
+      row.appendChild(h);
+    }
+  }
+
+  // close dropdowns when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.field-block')) {
+      calPanel.classList.remove('open');
+      timePanel.classList.remove('open');
+      dateInput.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>

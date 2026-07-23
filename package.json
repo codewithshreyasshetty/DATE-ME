@@ -1,0 +1,12 @@
+{
+  "name": "will-you-date-me-backend",
+  "version": "1.0.0",
+  "description": "Backend for the 'will you date me' page — records the final date/time/food answer submitted by the user.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
